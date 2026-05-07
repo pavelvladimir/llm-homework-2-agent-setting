@@ -1,0 +1,57 @@
+version: 1
+stack:
+  frontend:
+    - Next.js
+    - React
+    - TypeScript
+  backend:
+    - Fastify
+    - TypeScript
+policy:
+  plugins_used: false
+  marketplace_used: false
+  use_mcp_servers: true
+  use_skills: true
+  use_subagents: true
+actual_preparation:
+  mcp_discovery:
+    timestamp: "2026-05-07 04:15:51 CEST (+0200)"
+    resources_found: 0
+    resource_templates_found: 0
+  skills_used:
+    - skill-creator
+    - vercel-react-best-practices
+    - skills/next-react-fastify-stack/SKILL.md
+  subagents_used:
+    - nickname: Pasteur
+      type: explorer
+      purpose: propose the role split between Codex and Claude Code
+    - nickname: Dalton
+      type: explorer
+      purpose: propose a realistic full-stack scenario and MCP server set
+agents:
+  codex:
+    role: implementation
+    model: gpt-5.4
+    reasoning_effort: xhigh
+    strengths:
+      - repo-local code changes
+      - multi-file refactors
+      - tests and verification
+      - fast implementation loops
+  claude_code:
+    role: analysis_and_review
+    model_policy: strong current coding model
+    reasoning_preference: high
+    strengths:
+      - task decomposition
+      - architecture review
+      - contract design
+      - risk analysis
+recommended_mcp_server_categories:
+  - repository_and_docs
+  - git_hosting
+  - database_schema_and_queries
+  - browser_or_playwright
+  - framework_and_package_docs
+  - observability_and_logs
